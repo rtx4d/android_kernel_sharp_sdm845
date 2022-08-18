@@ -26,15 +26,6 @@
 /*----------------------------------------*/
 /* Qualcomm settings.                     */
 /*----------------------------------------*/
-&firmware {
-    android {
-        fstab {
-            product {
-                dev = "/dev/block/platform/soc/1d84000.ufshc/by-name/oem";
-            };
-        };
-    };
-};
 
 /*------------------------------*/
 /*  QUP0                        */
