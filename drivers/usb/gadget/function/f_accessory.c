@@ -867,6 +867,10 @@ static int acc_open(struct inode *ip, struct file *fp)
 {
 	struct acc_dev *dev = get_acc_dev();
 
+#ifdef CONFIG_USB_DEBUG_SHARP_LOG
+	printk(KERN_INFO "acc_open\n");
+#endif /* CONFIG_USB_DEBUG_SHARP_LOG */
+
 	if (!dev)
 		return -ENODEV;
 
@@ -884,6 +888,9 @@ static int acc_release(struct inode *ip, struct file *fp)
 {
 	struct acc_dev *dev = fp->private_data;
 
+#ifdef CONFIG_USB_DEBUG_SHARP_LOG
+	printk(KERN_INFO "acc_release\n");
+#endif /* CONFIG_USB_DEBUG_SHARP_LOG */
 	if (!dev)
 		return -ENOENT;
 
@@ -1089,7 +1096,9 @@ __acc_function_bind(struct usb_configuration *c,
 	int			id;
 	int			ret;
 
+#ifdef CONFIG_USB_DEBUG_SHARP_LOG
 	DBG(cdev, "acc_function_bind dev: %pK\n", dev);
+#endif /* CONFIG_USB_DEBUG_SHARP_LOG */
 
 	if (configfs) {
 		if (acc_string_defs[INTERFACE_STRING_INDEX].id == 0) {
