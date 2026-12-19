@@ -1620,10 +1620,14 @@ int dp_display_get_displays(void **displays, int count)
 
 int dp_display_get_num_of_displays(void)
 {
+#ifdef CONFIG_SHARP_DISPLAY /* CUST_ID_00043 */
+	return 0;
+#else /* CONFIG_SHARP_DISPLAY */
 	if (!g_dp_display)
 		return 0;
 
 	return 1;
+#endif /* CONFIG_SHARP_DISPLAY */
 }
 
 static int dp_display_remove(struct platform_device *pdev)
