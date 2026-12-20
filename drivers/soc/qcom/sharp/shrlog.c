@@ -821,6 +821,16 @@ static int shrlog_runtime_suspend(struct device *dev)
 	return 0;
 }
 
+static void *shrlog_map_region(struct device_node *np)
+{
+	struct resource res;
+
+	if (of_address_to_resource(np, 0, &res))
+		return NULL;
+
+	return memremap(res.start, resource_size(&res), MEMREMAP_WC);
+}
+
 static int shrlog_probe(struct platform_device *pdev)
 {
 	int ret = 0;
@@ -851,7 +861,7 @@ static int shrlog_probe(struct platform_device *pdev)
 	pnode = of_parse_phandle(pdev->dev.of_node, "memory-region", 0);
 	if (pnode) {
 		u64 mem_size = 0;
-		ramfixed_ptr = of_iomap(pnode, 0);
+		ramfixed_ptr = shrlog_map_region(pnode);
 		if (!ramfixed_ptr) {
 			of_node_put(pnode);
 		} else {
@@ -933,7 +943,7 @@ static int shrlog_probe(struct platform_device *pdev)
 	pnode = of_parse_phandle(pdev->dev.of_node,
 				 "sharp,aboot-log-region", 0);
 	if (pnode) {
-		void *alogptr = of_iomap(pnode, 0);
+		void *alogptr = shrlog_map_region(pnode);
 		if (!alogptr) {
 			of_node_put(pnode);
 		} else {
