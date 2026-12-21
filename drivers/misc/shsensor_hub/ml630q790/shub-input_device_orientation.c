@@ -209,7 +209,7 @@ static int32_t shub_probe_devori(struct platform_device *pfdev)
     
     if(!shub_connect_check()){
         printk(KERN_INFO "Device Orientation Connect Error!!\n");
-        ret = -ENODEV;
+        ret = -EPROBE_DEFER;
         goto out_driver;
     }
     pdev = platform_device_register_simple(INPUT_DEV_NAME, -1, NULL, 0);

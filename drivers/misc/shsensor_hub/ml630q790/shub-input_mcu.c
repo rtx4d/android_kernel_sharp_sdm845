@@ -727,7 +727,7 @@ static int32_t shub_probe_mcu(struct platform_device *pfdev)
 
     if(!shub_connect_check()){
         printk(KERN_INFO "shub_mcu Connect Error!!\n");
-        ret = -ENODEV;
+        ret = -EPROBE_DEFER;
         goto out_driver;
     }
 

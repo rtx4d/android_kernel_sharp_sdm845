@@ -186,7 +186,7 @@ static int32_t shub_probe_signif(struct platform_device *pfdev)
 
     if(!shub_connect_check()){
         printk(KERN_INFO "shub_significant Connect Error!!\n");
-        ret = -ENODEV;
+        ret = -EPROBE_DEFER;
         goto out_driver;
     }
 

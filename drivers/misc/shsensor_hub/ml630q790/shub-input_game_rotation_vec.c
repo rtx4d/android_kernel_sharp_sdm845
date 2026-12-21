@@ -474,7 +474,7 @@ static int32_t shub_probe_rot_gyro(struct platform_device *pfdev)
 
     if(!shub_connect_check()){
         printk(KERN_INFO "shub_gamerot Connect Error!!\n");
-        ret = -ENODEV;
+        ret = -EPROBE_DEFER;
         goto out_driver;
     }
 

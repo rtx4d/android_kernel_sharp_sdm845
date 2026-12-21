@@ -2125,7 +2125,7 @@ int32_t shub_probe_exif(struct platform_device *pfdev)
     // SHMDS_HUB_0108_01 add S
     if(!shub_connect_check()){
         printk(KERN_INFO "shub_exif Connect Error!!\n");
-        ret = -ENODEV;
+        ret = -EPROBE_DEFER;
         goto out_driver;
     }
     // SHMDS_HUB_0108_01 add E
