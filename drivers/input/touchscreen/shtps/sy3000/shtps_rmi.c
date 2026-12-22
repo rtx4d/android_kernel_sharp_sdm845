@@ -3193,6 +3193,11 @@ static void shtps_notify_double_tap_event(struct shtps_rmi_spi *ts)
 
 #if defined(SHTPS_SUPPORT_GESTURE_NOTIFY)
 	sysfs_notify(ts->lpwg.shtpsif_kobj, NULL, ts->lpwg.double_tap_notify_attr_name);
+
+	input_report_key(ts->input, KEY_WAKEUP, 1);
+	input_sync(ts->input);
+	input_report_key(ts->input, KEY_WAKEUP, 0);
+	input_sync(ts->input);
 #else
 	input_report_key(ts->input_key, KEY_DOUBLETAP, 1);
 	input_sync(ts->input_key);
@@ -5261,6 +5266,10 @@ static int shtps_init_inputdev(struct shtps_rmi_spi *ts, struct device *ctrl_dev
 	#endif /* SHTPS_GLOVE_DETECT_ENABLE */
 
 	input_set_abs_params(ts->input, ABS_MISC, 0, SHTPS_DEF_STFLIB_KEVT_SIZE_MAX, 0, 0);
+
+#if defined(SHTPS_LPWG_DOUBLE_TAP_ENABLE) && defined(SHTPS_SUPPORT_GESTURE_NOTIFY)
+	input_set_capability(ts->input, EV_KEY, KEY_WAKEUP);
+#endif
 
 	/** register input device */
 	if(input_register_device(ts->input) != 0){
